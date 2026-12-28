@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Mening Virtual Kutubxonam</title>
   <link rel="apple-touch-icon" href="icon.png.jpg" />
+  <meta name="theme-color" content="#090c18" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <style>
     :root {
       --bg: #090c18;
@@ -25,10 +26,12 @@
     html, body {
       margin: 0;
       padding: 0;
+      background-color: #090c18;
       background: radial-gradient(circle at top right, #181c3a 0%, var(--bg) 55%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
+      overscroll-behavior-y: none;
     }
 
     .app {
@@ -121,7 +124,7 @@
       top: 0;
       z-index: 20;
       backdrop-filter: blur(12px);
-      background: rgba(9, 12, 24, 0.8);
+      background: rgba(9, 12, 24, 0.88);
       border-bottom: 1px solid var(--border);
       padding: 12px 18px;
       display: flex;
