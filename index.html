@@ -991,5 +991,47 @@ const TRACK_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw4Vw9H9Y27VI
 
     init();
   </script>
+<div id="nameGate" style="position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(9,12,24,.92);backdrop-filter:blur(10px);padding:20px;">
+  <form id="nameGateForm" style="width:100%;max-width:380px;background:#0f1529;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px;color:#eef2ff;">
+    <h2 style="margin:0 0 8px;font-size:20px;">Kutubxonamga kirish</h2>
+    <p style="margin:0 0 14px;font-size:14px;color:#9aa6c7;">Davom etish uchun ismingizni kiriting.</p>
+    <input id="gateNameInput" type="text" required placeholder="Ismingiz" style="width:100%;box-sizing:border-box;height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#151e3a;color:#eef2ff;font-size:15px;margin-bottom:12px;" />
+    <button type="submit" style="width:100%;height:44px;border:0;border-radius:12px;background:#f5b400;color:#0b0e17;font-weight:700;font-size:15px;cursor:pointer;">Kirish</button>
+  </form>
+</div>
+<script>
+(function () {
+  const KEY = "kutubxonam_visitor_name";
+  const gate = document.getElementById("nameGate");
+  const form = document.getElementById("nameGateForm");
+  const input = document.getElementById("gateNameInput");
+  if (!gate || !form || !input) return;
+
+  const saved = localStorage.getItem(KEY);
+  if (!saved) gate.style.display = "flex";
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = input.value.trim();
+    if (!name) return;
+    localStorage.setItem(KEY, name);
+    gate.style.display = "none";
+
+    if (typeof TRACK_WEBHOOK_URL === "string" && TRACK_WEBHOOK_URL.startsWith("http")) {
+      fetch(TRACK_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          name,
+          lang: document.documentElement.lang || "uz",
+          ua: navigator.userAgent
+        })
+      }).catch(() => {});
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
