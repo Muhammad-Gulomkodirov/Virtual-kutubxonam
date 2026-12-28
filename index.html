@@ -1,808 +1,994 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Mening Virtual Kutubxonam</title>
-  <link rel="apple-touch-icon" href="icon.png.jpg" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#090c18" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kutubxonam" />
+  <meta name="description" content="Kutubxonam — shaxsiy PDF katalog va ichki o‘quvchi." />
+  <meta property="og:title" content="Kutubxonam" />
+  <meta property="og:description" content="Shaxsiy PDF katalog va ichki o‘quvchi." />
+  <meta property="og:type" content="website" />
+  <link rel="apple-touch-icon" href="icon.png.jpg" />
+  <link rel="icon" href="icon.png.jpg" />
+  <title>Kutubxonam</title>
   <style>
     :root {
       --bg: #090c18;
-      --sidebar: #0e1326;
-      --panel: #131a33;
-      --card: #17203f;
-      --border: rgba(255, 255, 255, 0.08);
+      --surface: #0f1529;
+      --surface-2: #151e3a;
+      --border: rgba(255, 255, 255, 0.11);
       --text: #eef2ff;
-      --muted: #9aa6cc;
-      --accent: #6c63ff;
-      --accent-2: #f5b942;
+      --muted: #9aa6c7;
+      --accent: #f5b400;
+      --accent-text: #0b0e17;
+      --active-bg: #2748b8;
       --radius: 16px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     * { box-sizing: border-box; }
+
     html, body {
       margin: 0;
       padding: 0;
-      background-color: #090c18;
-      background: radial-gradient(circle at top right, #181c3a 0%, var(--bg) 55%);
+      min-height: 100%;
+      background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
       overscroll-behavior-y: none;
     }
 
-    .app {
-      display: flex;
-      min-height: 100vh;
+    .app-shell {
+      display: grid;
+      grid-template-columns: 268px 1fr;
+      min-height: 100dvh;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
     }
 
-    /* Sidebar */
     .sidebar {
-      width: 264px;
-      background: var(--sidebar);
+      background: var(--surface);
       border-right: 1px solid var(--border);
-      padding: 18px 14px;
+      padding: 16px 14px 20px;
       display: flex;
       flex-direction: column;
       gap: 14px;
       position: sticky;
       top: 0;
-      height: 100vh;
-      z-index: 30;
-      transition: transform 0.22s ease;
+      height: 100dvh;
+      overflow-y: auto;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 4px 8px 10px;
-      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      padding: 6px 8px;
     }
+
     .brand img {
       width: 36px;
       height: 36px;
       border-radius: 10px;
       object-fit: cover;
       border: 1px solid var(--border);
+      flex: none;
     }
-    .brand-title { font-weight: 700; font-size: 15px; line-height: 1.2; }
-    .brand-sub { font-size: 11px; color: var(--muted); }
 
-    .nav-section-title {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
       color: var(--muted);
-      padding: 4px 10px;
     }
 
-    .nav-btn {
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 12px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text);
       font-size: 14px;
+      font-weight: 500;
       cursor: pointer;
       text-align: left;
     }
-    .nav-btn:hover { background: rgba(255,255,255,0.04); }
-    .nav-btn.active {
-      background: linear-gradient(135deg, rgba(108,99,255,0.26), rgba(108,99,255,0.1));
-      border-color: rgba(108,99,255,0.45);
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-item.active {
+      background: var(--active-bg);
+      border-color: rgba(255, 255, 255, 0.16);
       font-weight: 600;
     }
-    .nav-badge {
+
+    .sidebar-section-title {
       font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.08);
+      font-weight: 700;
+      letter-spacing: 0.08em;
       color: var(--muted);
+      padding: 8px 10px 4px;
+      text-transform: uppercase;
     }
 
-    .sidebar-spacer { flex: 1; }
-
-    /* Main */
-    .main-wrap {
-      flex: 1;
-      min-width: 0;
+    .shelves-list {
       display: flex;
       flex-direction: column;
+      gap: 4px;
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.14);
+      margin: 12px 10px;
+    }
+
+    .sidebar-settings-wrap {
+      margin-top: 2px;
+    }
+
+    .count-pill, .lang-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      flex: none;
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(9, 12, 24, 0.88);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
       display: flex;
       align-items: center;
       gap: 12px;
-      flex-wrap: wrap;
+      padding: 12px 20px;
+      background: rgba(9, 12, 24, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .menu-toggle {
+    .menu-btn {
       display: none;
       width: 40px;
       height: 40px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--panel);
+      background: var(--surface);
       color: var(--text);
       font-size: 18px;
       cursor: pointer;
     }
 
-    .search-box {
+    .search-input {
       flex: 1;
-      min-width: 200px;
-      padding: 10px 14px;
+      min-width: 0;
+      height: 42px;
+      padding: 0 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--panel);
+      background: var(--surface);
       color: var(--text);
       font-size: 14px;
       outline: none;
     }
 
-    .pill-btn {
-      padding: 10px 13px;
+    .search-input::placeholder { color: var(--muted); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+
+    .btn-random {
+      height: 42px;
+      padding: 0 16px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--panel);
+      background: var(--surface-2);
       color: var(--text);
-      font-size: 13px;
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
     }
-    .pill-btn.active {
-      background: var(--accent-2);
-      color: #111;
-      border-color: transparent;
-      font-weight: 700;
-    }
+
+    .btn-random:hover { border-color: rgba(255, 255, 255, 0.28); }
 
     .content {
       padding: 20px;
-      max-width: 1200px;
-      width: 100%;
-      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
 
     .hero {
-      background: linear-gradient(135deg, rgba(108,99,255,0.28), rgba(20,29,61,0.92));
-      border: 1px solid rgba(108,99,255,0.35);
+      padding: 22px;
       border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .hero h1 { margin: 0 0 6px; font-size: 21px; }
-    .hero p { margin: 0; color: var(--muted); font-size: 13px; }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-    .stat-card {
-      background: var(--panel);
+      background: linear-gradient(135deg, #16224a 0%, #0f1529 100%);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
     }
-    .stat-val { font-size: 22px; font-weight: 700; }
-    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 6px 0 12px;
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
     }
-    .section-head h2 { margin: 0; font-size: 17px; }
 
-    /* Shelf for last 4 books */
-    .shelf-grid {
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stats {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      padding: 16px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .section-heading {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 700;
     }
 
     .books-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 14px;
     }
 
     .book-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px;
+      border-radius: var(--radius);
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      position: relative;
-      overflow: hidden;
+      gap: 14px;
     }
-    .book-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+
+    .book-card.rtl {
+      direction: rtl;
+      text-align: right;
     }
+
     .book-lang {
+      display: inline-block;
       font-size: 11px;
-      color: var(--accent-2);
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
     }
+
     .book-title {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       line-height: 1.35;
-      margin: 4px 0;
+      margin: 0 0 4px;
     }
+
     .book-author {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--muted);
-      line-height: 1.35;
     }
-    .progress-bar {
-      width: 100%;
+
+    .progress-track {
       height: 6px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.1);
+      background: rgba(255, 255, 255, 0.1);
       overflow: hidden;
-      margin-top: 8px;
+      margin-bottom: 10px;
     }
+
     .progress-fill {
       height: 100%;
-      background: var(--accent-2);
+      background: var(--accent);
     }
 
-    .read-btn {
+    .btn-read {
       width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: none;
-      background: var(--accent-2);
-      color: #111;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    /* Settings */
-    .lang-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 420px;
-    }
-    .lang-option {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 13px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      font-size: 15px;
-      cursor: pointer;
-      text-align: left;
-    }
-    .lang-option.active {
-      border-color: var(--accent-2);
-      background: rgba(245, 185, 66, 0.14);
-      font-weight: 700;
-    }
-    .flag { font-size: 20px; line-height: 1; }
-
-    /* Reader Modal */
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 7, 15, 0.88);
-      z-index: 60;
-      display: none;
-      flex-direction: column;
-      padding: 14px;
-      gap: 10px;
-    }
-    .modal.open { display: flex; }
-    .modal-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--panel);
-      border: 1px solid var(--border);
+      height: 40px;
       border-radius: 12px;
-      padding: 10px 14px;
-      flex-wrap: wrap;
-    }
-    .modal-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .modal iframe {
-      flex: 1;
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: #fff;
-    }
-
-    .admin-box {
-      margin-top: 24px;
-      background: var(--panel);
-      border: 1px dashed rgba(245, 185, 66, 0.5);
-      border-radius: 14px;
-      padding: 16px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.55);
-      z-index: 25;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 40;
     }
-    .backdrop.show { display: block; }
 
-    @media (max-width: 960px) {
-      .shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .backdrop.open { display: block; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(4, 6, 14, 0.86);
+      backdrop-filter: blur(8px);
+      padding: 18px;
+      align-items: center;
+      justify-content: center;
     }
-    @media (max-width: 780px) {
-      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+
+    .modal.open { display: flex; }
+
+    .modal-card {
+      width: min(1000px, 100%);
+      max-height: 92dvh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .reader-frame {
+      width: 100%;
+      height: 70dvh;
+      border: 0;
+      border-radius: 12px;
+      background: #060811;
+    }
+
+    .btn-close {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .lang-option {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lang-option.active {
+      border-color: var(--accent);
+      background: rgba(245, 180, 0, 0.16);
+      color: var(--accent);
+    }
+
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
       .sidebar {
         position: fixed;
         left: 0;
+        top: 0;
+        bottom: 0;
+        width: 276px;
+        z-index: 50;
         transform: translateX(-100%);
+        transition: transform 0.2s ease;
       }
       .sidebar.open { transform: translateX(0); }
+      .stats { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="backdrop" id="backdrop"></div>
-  <div class="app">
-    <aside class="sidebar" id="sidebar">
+  <div id="backdrop" class="backdrop"></div>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar">
       <div class="brand">
-        <img src="icon.png.jpg" alt="Logo" onerror="this.style.display='none'" />
+        <img src="icon.png.jpg" alt="Kutubxonam" />
         <div>
-          <div class="brand-title" id="brandTitle">Kutubxonam</div>
-          <div class="brand-sub" id="brandSub">Shaxsiy PDF katalog</div>
+          <div class="brand-title">Kutubxonam</div>
+          <div class="brand-sub" data-i18n="brandSub">Shaxsiy PDF katalog</div>
         </div>
       </div>
 
-      <button class="nav-btn active" data-view="home" id="navHomeBtn">
-        <span>🏠 <span id="navHomeLabel">Home</span></span>
-        <span class="nav-badge" id="totalBadge">0</span>
-      </button>
+      <div class="nav-list">
+        <button id="navHome" class="nav-item active" type="button">
+          <span data-i18n="home">Bosh sahifa</span>
+          <span id="totalCount" class="count-pill">0</span>
+        </button>
 
-      <div class="nav-section-title" id="shelvesTitle">Javonlar</div>
-      <div id="langNav"></div>
+        <div class="sidebar-section-title" data-i18n="shelves">JAVONLAR</div>
+        <div id="shelvesList" class="shelves-list"></div>
 
-      <div class="sidebar-spacer"></div>
+        <div class="sidebar-divider" role="separator" aria-hidden="true"></div>
 
-      <div class="nav-section-title" id="settingsNavTitle">Settings</div>
-      <button class="nav-btn" data-view="settings" id="navSettingsBtn">
-        <span>⚙️ <span id="navSettingsLabel">Settings</span></span>
-        <span class="nav-badge" id="currentLangBadge">UZ</span>
-      </button>
+        <div class="sidebar-settings-wrap">
+          <div class="sidebar-section-title" data-i18n="settingsTitle">SOZLAMALAR</div>
+          <button id="openSettingsBtn" class="nav-item" type="button">
+            <span data-i18n="settings">Sozlamalar</span>
+            <span id="langBadge" class="lang-badge">UZ</span>
+          </button>
+        </div>
+      </div>
     </aside>
 
-    <div class="main-wrap">
+    <div class="main">
       <header class="topbar">
-        <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
-        <input class="search-box" id="searchInput" type="search" placeholder="Kitob yoki muallif..." />
-        <button class="pill-btn" id="missingAuthorBtn">Muallifsiz (_____)</button>
-        <button class="pill-btn" id="randomBtn">🎲 Tasodifiy</button>
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="Menyu">☰</button>
+        <input id="searchInput" class="search-input" type="search" placeholder="Kitob yoki muallif..." />
+        <div class="topbar-actions">
+          <button id="randomBookBtn" class="btn-random" type="button" data-i18n="random">Tasodifiy</button>
+        </div>
       </header>
 
-      <main class="content" id="content"></main>
+      <main class="content">
+        <section id="homeHero" class="hero">
+          <h1 data-i18n="welcomeTitle">Xush kelibsiz, Kutubxonamga</h1>
+          <p data-i18n="welcomeSub">Oxirgi o‘qilgan kitoblar, til javonlari va ichki o‘quvchi bir joyda.</p>
+        </section>
+
+        <section id="homeStats" class="stats">
+          <div class="stat-card">
+            <div id="statTotal" class="stat-num">0</div>
+            <div class="stat-label" data-i18n="totalBooks">Jami kitoblar</div>
+          </div>
+          <div class="stat-card">
+            <div id="statReading" class="stat-num">0</div>
+            <div class="stat-label" data-i18n="readingBooks">O‘qilayotganlar</div>
+          </div>
+          <div class="stat-card">
+            <div id="statShelves" class="stat-num">5</div>
+            <div class="stat-label" data-i18n="shelfCount">Javonlar</div>
+          </div>
+        </section>
+
+        <section id="recentSection">
+          <h2 class="section-heading" data-i18n="recentTitle">Oxirgi 4 ta o‘qilayotgan kitob</h2>
+          <div id="recentGrid" class="books-grid"></div>
+        </section>
+
+        <section>
+          <h2 id="catalogHeading" class="section-heading">Bosh sahifa</h2>
+          <div id="booksGrid" class="books-grid"></div>
+        </section>
+      </main>
     </div>
   </div>
 
-  <!-- Reader Modal -->
-  <div class="modal" id="readerModal">
-    <div class="modal-bar">
-      <div>
-        <div id="readerTitle" style="font-weight:700;font-size:15px;"></div>
-        <div id="readerAuthor" style="font-size:12px;color:var(--muted);"></div>
+  <!-- Ichki PDF o‘quvchi modali -->
+  <div id="readerModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <strong id="readerTitle">Kitob</strong>
+          <div id="readerAuthor" style="font-size:12px;color:var(--muted);"></div>
+        </div>
+        <button id="closeReaderBtn" class="btn-close" type="button" data-i18n="close">Yopish</button>
       </div>
-      <div class="modal-controls">
-        <label style="font-size:12px;color:var(--muted);">
-          %
-          <input id="progressInput" type="number" min="0" max="100" style="width:64px;padding:6px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);" />
+      <div class="modal-body">
+        <iframe id="readerFrame" class="reader-frame" src="" allow="autoplay"></iframe>
+        <label style="font-size:13px;color:var(--muted);">
+          <span data-i18n="progressLabel">O‘qish foizi</span>: <strong id="progressValue">0%</strong>
+          <input id="progressRange" type="range" min="0" max="100" value="0" style="width:100%;margin-top:6px;" />
         </label>
-        <button class="pill-btn" id="saveProgressBtn">Saqlash</button>
-        <a id="externalLink" target="_blank" rel="noopener" class="pill-btn" style="text-decoration:none;">Drive</a>
-        <button class="pill-btn active" id="closeModalBtn">Yopish</button>
       </div>
     </div>
-    <iframe id="readerFrame" allowfullscreen></iframe>
+  </div>
+
+  <!-- Sozlamalar modali -->
+  <div id="settingsModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="modal-head">
+        <strong data-i18n="settings">Sozlamalar</strong>
+        <button id="closeSettingsBtn" class="btn-close" type="button" data-i18n="close">Yopish</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:14px;color:var(--muted);" data-i18n="interfaceLang">Ilova tili</div>
+        <div class="lang-grid">
+          <button class="lang-option" data-lang="uz" type="button">O‘zbek (UZ)</button>
+          <button class="lang-option" data-lang="tr" type="button">Türkçe (TR)</button>
+          <button class="lang-option" data-lang="en" type="button">English (EN)</button>
+          <button class="lang-option" data-lang="ru" type="button">Русский (RU)</button>
+          <button class="lang-option" data-lang="ar" type="button">العربية (AR)</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
-    const SHELVES = ["O‘zbekcha", "Türkçe", "English", "Русский", "العربية"];
-
-    const UI_LANGS = [
-      { code: "uz", flag: "🇺🇿", label: "O‘zbekcha", badge: "UZ" },
-      { code: "tr", flag: "🇹🇷", label: "Türkçe", badge: "TR" },
-      { code: "en", flag: "🇬🇧", label: "English", badge: "EN" },
-      { code: "ru", flag: "🇷🇺", label: "Русский", badge: "RU" },
-      { code: "ar", flag: "🇸🇦", label: "العربية", badge: "AR" }
+    const SHELF_LANGUAGES = [
+      "O'zbekcha",
+      "Türkçe",
+      "English",
+      "Русский",
+      "العربية"
     ];
 
     const I18N = {
       uz: {
-        home: "Home",
-        settings: "Settings",
-        shelves: "Javonlar",
-        sub: "Shaxsiy PDF katalog",
-        heroTitle: "Xush kelibsiz, Kutubxonamga",
-        heroDesc: "Oxirgi o‘qilgan kitoblar, til javonlari va ichki o‘quvchi bir joyda.",
-        totalBooks: "Jami kitoblar",
-        inProgress: "O‘qilayotganlar",
-        missingAuthor: "Muallifsiz (_____)",
-        recent4: "Oxirgi 4 ta o‘qilayotgan kitob",
-        noRecent: "Hali kitob ochilmagan. Quyidagi javondan birini tanlang.",
+        brandSub: "Shaxsiy PDF katalog",
+        home: "Bosh sahifa",
+        shelves: "JAVONLAR",
+        settingsTitle: "SOZLAMALAR",
+        settings: "Sozlamalar",
+        random: "Tasodifiy",
         searchPlaceholder: "Kitob yoki muallif...",
-        random: "🎲 Tasodifiy",
-        read: "Ichida o‘qish",
-        continueRead: "Davom etish",
-        settingsTitle: "Ilova tili (Settings)",
-        settingsDesc: "Interfeys tilini tanlang. Javonlar o‘z tilida qoladi."
+        welcomeTitle: "Xush kelibsiz, Kutubxonamga",
+        welcomeSub: "Oxirgi o‘qilgan kitoblar, til javonlari va ichki o‘quvchi bir joyda.",
+        totalBooks: "Jami kitoblar",
+        readingBooks: "O‘qilayotganlar",
+        shelfCount: "Javonlar",
+        recentTitle: "Oxirgi 4 ta o‘qilayotgan kitob",
+        readInside: "Ichida o‘qish",
+        continueReading: "Davom etish",
+        close: "Yopish",
+        progressLabel: "O‘qish foizi",
+        interfaceLang: "Ilova tili",
+        noRecent: "Hali kitob ochilmagan. Quyidagi javondan birini tanlang.",
+        emptyShelf: "Bu javonda hozircha kitob yo‘q.",
+        loadError: "books.json yuklanmadi."
       },
       tr: {
-        home: "Home",
-        settings: "Settings",
-        shelves: "Raflar",
-        sub: "Kişisel PDF katalog",
-        heroTitle: "Kutubxonam’a hoş geldiniz",
-        heroDesc: "Son okunan kitaplar, dil rafları ve dahili okuyucu tek yerde.",
-        totalBooks: "Toplam kitap",
-        inProgress: "Okunanlar",
-        missingAuthor: "Yazar yok (_____)",
-        recent4: "Son 4 okunan kitap",
-        noRecent: "Henüz kitap açılmadı. Aşağıdaki raflardan birini seçin.",
+        brandSub: "Kişisel PDF katalog",
+        home: "Ana Sayfa",
+        shelves: "RAFLAR",
+        settingsTitle: "AYARLAR",
+        settings: "Ayarlar",
+        random: "Rastgele",
         searchPlaceholder: "Kitap veya yazar...",
-        random: "🎲 Rastgele",
-        read: "İçinde oku",
-        continueRead: "Devam et",
-        settingsTitle: "Uygulama Dili (Settings)",
-        settingsDesc: "Arayüz dilini seçin. Raflar kendi dilinde kalır."
+        welcomeTitle: "Hoş geldiniz, Kutubxonam’a",
+        welcomeSub: "Son okunan kitaplar, dil rafları ve dahili okuyucu tek yerde.",
+        totalBooks: "Toplam kitap",
+        readingBooks: "Okunanlar",
+        shelfCount: "Raflar",
+        recentTitle: "Son okunan 4 kitap",
+        readInside: "İçinde oku",
+        continueReading: "Devam et",
+        close: "Kapat",
+        progressLabel: "Okuma yüzdesi",
+        interfaceLang: "Uygulama dili",
+        noRecent: "Henüz kitap açılmadı.",
+        emptyShelf: "Bu rafta henüz kitap yok.",
+        loadError: "books.json yüklenemedi."
       },
       en: {
+        brandSub: "Personal PDF catalog",
         home: "Home",
+        shelves: "SHELVES",
+        settingsTitle: "SETTINGS",
         settings: "Settings",
-        shelves: "Shelves",
-        sub: "Personal PDF catalog",
-        heroTitle: "Welcome to Kutubxonam",
-        heroDesc: "Recently read books, language shelves, and built-in reader in one place.",
-        totalBooks: "Total books",
-        inProgress: "In progress",
-        missingAuthor: "Missing author (_____)",
-        recent4: "Last 4 books being read",
-        noRecent: "No books opened yet. Pick one from the shelves below.",
+        random: "Random",
         searchPlaceholder: "Book or author...",
-        random: "🎲 Random",
-        read: "Read inside",
-        continueRead: "Continue",
-        settingsTitle: "App Language (Settings)",
-        settingsDesc: "Choose interface language. Shelves stay in their own scripts."
+        welcomeTitle: "Welcome to Kutubxonam",
+        welcomeSub: "Recently read books, language shelves, and built-in reader in one place.",
+        totalBooks: "Total books",
+        readingBooks: "Reading",
+        shelfCount: "Shelves",
+        recentTitle: "Last 4 books in progress",
+        readInside: "Read inside",
+        continueReading: "Continue",
+        close: "Close",
+        progressLabel: "Reading progress",
+        interfaceLang: "Interface language",
+        noRecent: "No books opened yet.",
+        emptyShelf: "No books in this shelf yet.",
+        loadError: "Failed to load books.json."
       },
       ru: {
-        home: "Home",
-        settings: "Settings",
-        shelves: "Полки",
-        sub: "Личный PDF-каталог",
-        heroTitle: "Добро пожаловать в Kutubxonam",
-        heroDesc: "Недавние книги, языковые полки и встроенный просмотрщик.",
-        totalBooks: "Всего книг",
-        inProgress: "Читаются",
-        missingAuthor: "Без автора (_____)",
-        recent4: "Последние 4 читаемые книги",
-        noRecent: "Книги ещё не открывались. Выберите книгу на полках ниже.",
+        brandSub: "Личный PDF-каталог",
+        home: "Главная",
+        shelves: "ПОЛКИ",
+        settingsTitle: "НАСТРОЙКИ",
+        settings: "Настройки",
+        random: "Случайная",
         searchPlaceholder: "Книга или автор...",
-        random: "🎲 Случайная",
-        read: "Читать внутри",
-        continueRead: "Продолжить",
-        settingsTitle: "Язык приложения (Settings)",
-        settingsDesc: "Выберите язык интерфейса. Полки остаются на своём языке."
+        welcomeTitle: "Добро пожаловать в Kutubxonam",
+        welcomeSub: "Недавние книги, языковые полки и встроенный читатель в одном месте.",
+        totalBooks: "Всего книг",
+        readingBooks: "Читаются",
+        shelfCount: "Полки",
+        recentTitle: "Последние 4 читаемые книги",
+        readInside: "Читать внутри",
+        continueReading: "Продолжить",
+        close: "Закрыть",
+        progressLabel: "Прогресс чтения",
+        interfaceLang: "Язык интерфейса",
+        noRecent: "Книги ещё не открывались.",
+        emptyShelf: "На этой полке пока нет книг.",
+        loadError: "Не удалось загрузить books.json."
       },
       ar: {
-        home: "Home",
-        settings: "Settings",
+        brandSub: "فهرس PDF شخصي",
+        home: "الرئيسية",
         shelves: "الرفوف",
-        sub: "فهرس PDF شخصي",
-        heroTitle: "مرحبًا بك في Kutubxonam",
-        heroDesc: "آخر الكتب المقروءة ورفوف اللغات والقارئ الداخلي في مكان واحد.",
-        totalBooks: "إجمالي الكتب",
-        inProgress: "قيد القراءة",
-        missingAuthor: "بدون مؤلف (_____)",
-        recent4: "آخر 4 كتب قيد القراءة",
-        noRecent: "لم يتم فتح أي كتاب بعد. اختر كتابًا من الرفوف أدناه.",
+        settingsTitle: "الإعدادات",
+        settings: "الإعدادات",
+        random: "عشوائي",
         searchPlaceholder: "كتاب أو مؤلف...",
-        random: "🎲 عشوائي",
-        read: "قراءة داخلية",
-        continueRead: "متابعة",
-        settingsTitle: "لغة التطبيق (Settings)",
-        settingsDesc: "اختر لغة الواجهة. تبقى أسماء الرفوف بلغتها الأصلية."
+        welcomeTitle: "أهلاً بك في Kutubxonam",
+        welcomeSub: "آخر الكتب المقروءة، رفوف اللغات، والقارئ الداخلي في مكان واحد.",
+        totalBooks: "إجمالي الكتب",
+        readingBooks: "قيد القراءة",
+        shelfCount: "الرفوف",
+        recentTitle: "آخر 4 كتب قيد القراءة",
+        readInside: "اقرأ بالداخل",
+        continueReading: "متابعة",
+        close: "إغلاق",
+        progressLabel: "نسبة القراءة",
+        interfaceLang: "لغة التطبيق",
+        noRecent: "لم يتم فتح أي كتاب بعد.",
+        emptyShelf: "لا توجد كتب في هذا الرف بعد.",
+        loadError: "تعذر تحميل books.json."
       }
     };
 
+    const PROGRESS_KEY = "kutubxonam_progress_v1";
+    const RECENT_KEY = "kutubxonam_recent_v1";
+    const LANG_KEY = "kutubxonam_lang_v1";
+
     let books = [];
-    let currentView = "home";
-    let onlyMissingAuthor = false;
-    let activeBook = null;
-    let uiLang = localStorage.getItem("kutubxonam_ui_lang") || "uz";
-    let stateMap = JSON.parse(localStorage.getItem("kutubxonam_state") || "{}");
+    let activeShelf = null; // null = Home
+    let searchQuery = "";
+    let activeBookId = null;
 
-    const isAdmin = new URLSearchParams(location.search).get("admin") === "1";
-
-    function t(key) {
-      return (I18N[uiLang] && I18N[uiLang][key]) || I18N.uz[key];
+    function getLang() {
+      return localStorage.getItem(LANG_KEY) || "uz";
     }
 
-    function normalizeLang(lang) {
-      if (!lang) return "العربية";
-      const s = String(lang).toLowerCase();
+    function getDict() {
+      return I18N[getLang()] || I18N.uz;
+    }
+
+    function getProgressMap() {
+      try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}"); }
+      catch { return {}; }
+    }
+
+    function getRecentList() {
+      try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function normalizeLangLabel(raw) {
+      const s = String(raw || "").trim().toLowerCase();
+      if (s.includes("uz") || s.includes("o‘z") || s.includes("o'z")) return "O'zbekcha";
       if (s.includes("turk") || s.includes("türk")) return "Türkçe";
-      if (s.includes("uzb") || s.includes("o‘z") || s.includes("o'z")) return "O‘zbekcha";
-      if (s.includes("eng")) return "English";
+      if (s.includes("eng") || s.includes("ing")) return "English";
       if (s.includes("rus")) return "Русский";
-      if (s.includes("arab") || lang.includes("العربية")) return "العربية";
-      return SHELVES.includes(lang) ? lang : "العربية";
+      if (s.includes("arab") || s.includes("عر")) return "العربية";
+      return raw || "O'zbekcha";
     }
 
-    function saveState() {
-      localStorage.setItem("kutubxonam_state", JSON.stringify(stateMap));
+    function toPreviewUrl(book) {
+      if (book.previewUrl) return book.previewUrl;
+      const raw = book.url || book.link || "";
+      const m = raw.match(/\/d\/([^/]+)/);
+      return m ? `https://drive.google.com/file/d/${m[1]}/preview` : raw;
     }
 
-    function getFilteredBooks() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      return books.filter((b) => {
-        const shelf = normalizeLang(b.language);
-        const matchesView = currentView === "home" || currentView === "settings" || shelf === currentView;
-        const matchesQuery = !q ||
-          (b.title || "").toLowerCase().includes(q) ||
-          (b.author || "").toLowerCase().includes(q);
-        const matchesMissing = !onlyMissingAuthor || (b.author || "").trim() === "_____";
-        return matchesView && matchesQuery && matchesMissing;
+    function bookKey(book, index) {
+      return book.id || `${book.title || "book"}_${index}`;
+    }
+
+    function applyLanguage(lang) {
+      localStorage.setItem(LANG_KEY, lang);
+      const dict = I18N[lang] || I18N.uz;
+
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
       });
+
+      document.getElementById("searchInput").placeholder = dict.searchPlaceholder;
+      document.getElementById("langBadge").textContent = lang.toUpperCase();
+
+      document.querySelectorAll(".lang-option").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      renderAll();
     }
 
-    function bookCardHTML(b, isContinue = false) {
-      const st = stateMap[b.id] || {};
-      const progress = typeof st.progress === "number" ? st.progress : (b.progress || 0);
-      const shelf = normalizeLang(b.language);
-      const dirAttr = shelf === "العربية" ? 'dir="rtl"' : "";
-      const btnText = isContinue ? t("continueRead") : t("read");
-      return `
-        <article class="book-card" ${dirAttr}>
-          <div>
-            <div class="book-lang">${escapeHtml(shelf)}</div>
-            <div class="book-title">${escapeHtml(b.title || "")}</div>
-            <div class="book-author">${escapeHtml(b.author || "_____")}</div>
-            <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, Math.max(0, progress))}%"></div></div>
-          </div>
-          <button class="read-btn" onclick="openBook('${escapeAttr(b.id)}')">${btnText} (${progress}%)</button>
-        </article>
-      `;
-    }
+    function renderShelves() {
+      const container = document.getElementById("shelvesList");
+      const progressMap = getProgressMap();
+      const total = books.length;
+      const readingCount = books.filter((b, i) => (progressMap[bookKey(b, i)] ?? b.progress ?? 0) > 0).length;
 
-    function renderNav() {
-      const dict = UI_LANGS.find((x) => x.code === uiLang) || UI_LANGS[0];
-      document.getElementById("brandSub").textContent = t("sub");
-      document.getElementById("navHomeLabel").textContent = t("home");
-      document.getElementById("shelvesTitle").textContent = t("shelves");
-      document.getElementById("settingsNavTitle").textContent = t("settings");
-      document.getElementById("navSettingsLabel").textContent = t("settings");
-      document.getElementById("currentLangBadge").textContent = dict.badge;
-      document.getElementById("totalBadge").textContent = String(books.length);
-      document.getElementById("searchInput").placeholder = t("searchPlaceholder");
-      document.getElementById("missingAuthorBtn").textContent = t("missingAuthor");
-      document.getElementById("randomBtn").textContent = t("random");
+      document.getElementById("totalCount").textContent = String(total);
+      document.getElementById("statTotal").textContent = String(total);
+      document.getElementById("statReading").textContent = String(readingCount);
+      document.getElementById("statShelves").textContent = String(SHELF_LANGUAGES.length);
 
-      document.getElementById("navHomeBtn").classList.toggle("active", currentView === "home");
-      document.getElementById("navSettingsBtn").classList.toggle("active", currentView === "settings");
+      document.getElementById("navHome").classList.toggle("active", activeShelf === null);
 
-      const nav = document.getElementById("langNav");
-      nav.innerHTML = SHELVES.map((shelf) => {
-        const count = books.filter((b) => normalizeLang(b.language) === shelf).length;
-        const active = currentView === shelf ? "active" : "";
-        return `
-          <button class="nav-btn ${active}" data-view="${escapeAttr(shelf)}">
-            <span>${escapeHtml(shelf)}</span>
-            <span class="nav-badge">${count}</span>
-          </button>
-        `;
-      }).join("");
-
-      nav.querySelectorAll(".nav-btn").forEach((btn) => {
+      container.innerHTML = "";
+      SHELF_LANGUAGES.forEach((shelf) => {
+        const count = books.filter((b) => normalizeLangLabel(b.language) === shelf).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-item" + (activeShelf === shelf ? " active" : "");
+        btn.innerHTML = `<span>${shelf}</span><span class="count-pill">${count}</span>`;
         btn.addEventListener("click", () => {
-          currentView = btn.dataset.view;
+          activeShelf = shelf;
           closeSidebar();
-          render();
+          renderAll();
         });
+        container.appendChild(btn);
       });
     }
 
-    function render() {
-      renderNav();
-      const content = document.getElementById("content");
+    function createBookCard(book, index) {
+      const dict = getDict();
+      const shelf = normalizeLangLabel(book.language);
+      const key = bookKey(book, index);
+      const prog = Number(getProgressMap()[key] ?? book.progress ?? 0);
 
-      if (currentView === "settings") {
-        content.innerHTML = `
-          <div class="hero">
-            <div>
-              <h1>${t("settingsTitle")}</h1>
-              <p>${t("settingsDesc")}</p>
-            </div>
+      const card = document.createElement("article");
+      card.className = "book-card" + (shelf === "العربية" ? " rtl" : "");
+
+      const btnText = prog > 0 ? `${dict.continueReading} (${prog}%)` : `${dict.readInside} (${prog}%)`;
+
+      card.innerHTML = `
+        <div>
+          <span class="book-lang">${shelf}</span>
+          <h3 class="book-title">${book.title || "Nomsiz"}</h3>
+          <div class="book-author">${book.author || ""}</div>
+        </div>
+        <div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${Math.max(0, Math.min(100, prog))}%"></div>
           </div>
-          <div class="lang-list">
-            ${UI_LANGS.map((item) => `
-              <button class="lang-option ${uiLang === item.code ? "active" : ""}" onclick="setUiLang('${item.code}')">
-                <span class="flag">${item.flag}</span>
-                <span>${item.label}</span>
-              </button>
-            `).join("")}
-          </div>
-        `;
+          <button type="button" class="btn-read">${btnText}</button>
+        </div>
+      `;
+
+      card.querySelector(".btn-read").addEventListener("click", () => openReader(book, index));
+      return card;
+    }
+
+    function renderRecent() {
+      const dict = getDict();
+      const recentSection = document.getElementById("recentSection");
+      const recentGrid = document.getElementById("recentGrid");
+
+      if (activeShelf !== null || searchQuery.trim() !== "") {
+        recentSection.style.display = "none";
         return;
       }
 
-      const filtered = getFilteredBooks();
-      const inProgressCount = books.filter((b) => (stateMap[b.id]?.progress || 0) > 0).length;
+      recentSection.style.display = "block";
+      const recentKeys = getRecentList().slice(0, 4);
+      const items = recentKeys
+        .map((k) => {
+          const idx = books.findIndex((b, i) => bookKey(b, i) === k);
+          return idx >= 0 ? { book: books[idx], idx } : null;
+        })
+        .filter(Boolean);
 
-      if (currentView === "home") {
-        const recent4 = Object.entries(stateMap)
-          .filter(([, v]) => v && v.lastOpened)
-          .sort((a, b) => b[1].lastOpened - a[1].lastOpened)
-          .slice(0, 4)
-          .map(([id]) => books.find((b) => b.id === id))
-          .filter(Boolean);
-
-        const shelfHtml = recent4.length
-          ? `<div class="shelf-grid">${recent4.map((b) => bookCardHTML(b, true)).join("")}</div>`
-          : `<p style="color:var(--muted);margin-bottom:22px;">${t("noRecent")}</p>`;
-
-        const adminHtml = isAdmin ? `
-          <div class="admin-box">
-            <strong>Admin (?admin=1)</strong> — Jami: ${books.length} ta kitob |
-            Muallifsiz: ${books.filter((b) => (b.author || "").trim() === "_____").length} ta
-          </div>
-        ` : "";
-
-        content.innerHTML = `
-          <div class="hero">
-            <div>
-              <h1>${t("heroTitle")}</h1>
-              <p>${t("heroDesc")}</p>
-            </div>
-          </div>
-          <div class="stats-row">
-            <div class="stat-card"><div class="stat-val">${books.length}</div><div class="stat-lbl">${t("totalBooks")}</div></div>
-            <div class="stat-card"><div class="stat-val">${inProgressCount}</div><div class="stat-lbl">${t("inProgress")}</div></div>
-            <div class="stat-card"><div class="stat-val">${SHELVES.length}</div><div class="stat-lbl">${t("shelves")}</div></div>
-          </div>
-          <div class="section-head"><h2>${t("recent4")}</h2></div>
-          ${shelfHtml}
-          <div class="section-head"><h2>${t("home")} (${filtered.length})</h2></div>
-          <div class="books-grid">${filtered.map((b) => bookCardHTML(b, false)).join("")}</div>
-          ${adminHtml}
-        `;
-      } else {
-        content.innerHTML = `
-          <div class="section-head"><h2>${escapeHtml(currentView)} (${filtered.length})</h2></div>
-          <div class="books-grid">${filtered.map((b) => bookCardHTML(b, false)).join("")}</div>
-        `;
+      recentGrid.innerHTML = "";
+      if (!items.length) {
+        recentGrid.innerHTML = `<div style="color:var(--muted);font-size:14px;">${dict.noRecent}</div>`;
+        return;
       }
+
+      items.forEach(({ book, idx }) => recentGrid.appendChild(createBookCard(book, idx)));
     }
 
-    function setUiLang(code) {
-      uiLang = code;
-      localStorage.setItem("kutubxonam_ui_lang", code);
-      render();
+    function renderBooks() {
+      const dict = getDict();
+      const grid = document.getElementById("booksGrid");
+      const heading = document.getElementById("catalogHeading");
+      const q = searchQuery.trim().toLowerCase();
+
+      heading.textContent = activeShelf === null ? dict.home : activeShelf;
+
+      const filtered = books
+        .map((book, idx) => ({ book, idx }))
+        .filter(({ book }) => {
+          const shelfMatch = activeShelf === null || normalizeLangLabel(book.language) === activeShelf;
+          const textMatch = !q ||
+            String(book.title || "").toLowerCase().includes(q) ||
+            String(book.author || "").toLowerCase().includes(q);
+          return shelfMatch && textMatch;
+        });
+
+      grid.innerHTML = "";
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="color:var(--muted);font-size:14px;">${dict.emptyShelf}</div>`;
+        return;
+      }
+
+      filtered.forEach(({ book, idx }) => grid.appendChild(createBookCard(book, idx)));
     }
 
-    function openBook(id) {
-      const book = books.find((b) => b.id === id);
-      if (!book) return;
-      activeBook = book;
-      const st = stateMap[id] || {};
-      stateMap[id] = { progress: st.progress || book.progress || 0, lastOpened: Date.now() };
-      saveState();
+    function renderAll() {
+      const isHome = activeShelf === null && searchQuery.trim() === "";
+      document.getElementById("homeHero").style.display = isHome ? "block" : "none";
+      document.getElementById("homeStats").style.display = isHome ? "grid" : "none";
+      renderShelves();
+      renderRecent();
+      renderBooks();
+    }
 
-      document.getElementById("readerTitle").textContent = book.title || "";
-      document.getElementById("readerAuthor").textContent = book.author || "_____";
-      document.getElementById("progressInput").value = stateMap[id].progress;
+    function openReader(book, index) {
+      const key = bookKey(book, index);
+      activeBookId = key;
 
-      const previewUrl = book.previewUrl || "";
-      const viewUrl = previewUrl.replace("/preview", "/view");
-      document.getElementById("externalLink").href = viewUrl;
-      document.getElementById("readerFrame").src = previewUrl;
+      const recent = [key, ...getRecentList().filter((x) => x !== key)].slice(0, 10);
+      localStorage.setItem(RECENT_KEY, JSON.stringify(recent));
+
+      const prog = Number(getProgressMap()[key] ?? book.progress ?? 0);
+      document.getElementById("readerTitle").textContent = book.title || "Kitob";
+      document.getElementById("readerAuthor").textContent = book.author || "";
+      document.getElementById("readerFrame").src = toPreviewUrl(book);
+      document.getElementById("progressRange").value = prog;
+      document.getElementById("progressValue").textContent = `${prog}%`;
+
       document.getElementById("readerModal").classList.add("open");
-      if (currentView === "home") render();
+    }
+
+    function closeReader() {
+      document.getElementById("readerModal").classList.remove("open");
+      document.getElementById("readerFrame").src = "";
+      activeBookId = null;
+      renderAll();
+    }
+
+    function openSidebar() {
+      document.getElementById("sidebar").classList.add("open");
+      document.getElementById("backdrop").classList.add("open");
     }
 
     function closeSidebar() {
       document.getElementById("sidebar").classList.remove("open");
-      document.getElementById("backdrop").classList.remove("show");
+      document.getElementById("backdrop").classList.remove("open");
     }
 
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-    }
-    function escapeAttr(s) {
-      return String(s).replace(/'/g, "\\'");
-    }
-
-    document.getElementById("menuToggle").addEventListener("click", () => {
-      document.getElementById("sidebar").classList.toggle("open");
-      document.getElementById("backdrop").classList.toggle("show");
-    });
+    // Events
+    document.getElementById("menuBtn").addEventListener("click", openSidebar);
     document.getElementById("backdrop").addEventListener("click", closeSidebar);
-    document.getElementById("navHomeBtn").addEventListener("click", () => { currentView = "home"; closeSidebar(); render(); });
-    document.getElementById("navSettingsBtn").addEventListener("click", () => { currentView = "settings"; closeSidebar(); render(); });
-    document.getElementById("searchInput").addEventListener("input", render);
-
-    document.getElementById("missingAuthorBtn").addEventListener("click", () => {
-      onlyMissingAuthor = !onlyMissingAuthor;
-      document.getElementById("missingAuthorBtn").classList.toggle("active", onlyMissingAuthor);
-      render();
+    document.getElementById("navHome").addEventListener("click", () => {
+      activeShelf = null;
+      closeSidebar();
+      renderAll();
     });
 
-    document.getElementById("randomBtn").addEventListener("click", () => {
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById("randomBookBtn").addEventListener("click", () => {
       if (!books.length) return;
-      const pick = books[Math.floor(Math.random() * books.length)];
-      openBook(pick.id);
+      const idx = Math.floor(Math.random() * books.length);
+      openReader(books[idx], idx);
     });
 
-    document.getElementById("saveProgressBtn").addEventListener("click", () => {
-      if (!activeBook) return;
-      const val = Math.min(100, Math.max(0, Number(document.getElementById("progressInput").value) || 0));
-      stateMap[activeBook.id] = { ...(stateMap[activeBook.id] || {}), progress: val, lastOpened: Date.now() };
-      saveState();
-      render();
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      closeSidebar();
+      document.getElementById("settingsModal").classList.add("open");
     });
 
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      document.getElementById("readerModal").classList.remove("open");
-      document.getElementById("readerFrame").src = "";
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => {
+      document.getElementById("settingsModal").classList.remove("open");
     });
 
-    fetch("books.json?v=" + Date.now())
-      .then((r) => r.json())
-      .then((data) => {
-        books = Array.isArray(data) ? data : [];
-        render();
-      })
-      .catch(() => {
-        document.getElementById("content").innerHTML = "<p>books.json yuklanmadi.</p>";
+    document.getElementById("closeReaderBtn").addEventListener("click", closeReader);
+
+    document.getElementById("progressRange").addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      document.getElementById("progressValue").textContent = `${val}%`;
+      if (!activeBookId) return;
+      const map = getProgressMap();
+      map[activeBookId] = val;
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(map));
+    });
+
+    document.querySelectorAll(".lang-option").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.dataset.lang);
+        document.getElementById("settingsModal").classList.remove("open");
       });
+    });
+
+    async function init() {
+      applyLanguage(getLang());
+      try {
+        const res = await fetch("books.json?v=" + Date.now(), { cache: "no-store" });
+        const data = await res.json();
+        books = Array.isArray(data) ? data : (data.books || []);
+      } catch {
+        document.getElementById("booksGrid").innerHTML =
+          `<div style="color:#ff8a8a;font-size:14px;">${getDict().loadError}</div>`;
+      }
+      renderAll();
+    }
+
+    init();
   </script>
 </body>
 </html>
