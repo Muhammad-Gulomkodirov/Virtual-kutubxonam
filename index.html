@@ -1007,7 +1007,9 @@ const TRACK_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw4Vw9H9Y27VI
   const input = document.getElementById("gateNameInput");
   if (!gate || !form || !input) return;
 
-  gate.style.display = "flex";
+  const saved = localStorage.getItem(KEY);
+if (!saved) gate.style.display = "flex";
+
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
