@@ -1000,15 +1000,14 @@ const TRACK_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw4Vw9H9Y27VI
   </form>
 </div>
 <script>
-(function () {
+(function () 
   const KEY = "kutubxonam_visitor_name";
   const gate = document.getElementById("nameGate");
   const form = document.getElementById("nameGateForm");
   const input = document.getElementById("gateNameInput");
   if (!gate || !form || !input) return;
 
-  const saved = localStorage.getItem(KEY);
-  if (!saved) gate.style.display = "flex";
+  gate.style.display = "flex";
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
