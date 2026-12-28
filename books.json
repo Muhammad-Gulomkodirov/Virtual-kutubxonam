@@ -1,11 +1,263 @@
 [
   {
     "id": "aaoifi-tr",
-    "title": "Faizsiz Finans Standartlari (AAOIFI)",
+    "title": "Faizsiz Finans Standartları",
     "author": "AAOIFI",
     "language": "Türkçe",
     "progress": 0,
-    "note": "38 MB PDF — ichki o‘quvchida ochiladi",
+    "note": "",
     "previewUrl": "https://drive.google.com/file/d/19rYK2ptD71i-mEtbVTC_qnns8bOTjyHz/preview"
+  },
+  {
+    "id": "al-miftah-fi-ilm-al-mantiq",
+    "title": "المفتاح في علم المنطق",
+    "author": "الشيخ أدهم العاسمي",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/17OYcGz5o-loVE5jjZ3N0BF_SjoGbbofz/preview"
+  },
+  {
+    "id": "al-tafsir-al-wafi",
+    "title": "التفسير الوافي المفيد لفهم القرآن المجيد",
+    "author": "الدكتور فخر الدين قباوة",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1epPTbp4mumFvqBxB9jUJ5cEPGSD5NhKy/preview"
+  },
+  {
+    "id": "al-itimad-fil-itiqad",
+    "title": "الاعتماد في الاعتقاد",
+    "author": "مكتبة دار الفجر",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1RL5WoPXNgLQutx5sEBPszX-AC_F3xir9/preview"
+  },
+  {
+    "id": "al-durus-al-nahwiyyah",
+    "title": "الدروس النحوية",
+    "author": "_____",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1uUlSXtUQ_kPj2GKSCGOms4HIh6ngMsX_/preview"
+  },
+  {
+    "id": "al-muwatta-shaybani",
+    "title": "الموطأ",
+    "author": "الإمام مالك برواية محمد بن الحسن الشيباني",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1PA-Ehgd1hXvAeLZXKmZcoRRGwivqXGvh/preview"
+  },
+  {
+    "id": "kanz-al-daqa iq",
+    "title": "كنز الدقائق مع التعليقات الماتعة والدليل الرائق",
+    "author": "_____",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1cYR-rBd02EvrFFlWC165g89NrqCfhzK9/preview"
+  },
+  {
+    "id": "makanat-abi-hanifah",
+    "title": "مكانة الإمام أبي حنيفة في الحديث",
+    "author": "_____",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1lYg0AbHDvgENkXxUEhgHB2XDeYQmSPo8/preview"
+  },
+  {
+    "id": "idah-al-mubham",
+    "title": "إيضاح المبهم لمعاني السلم شرح على متن السلم المنورق في علم المنطق",
+    "author": "_____",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/16t_Bx03DYxqp0SWQNrts-Dh63l19zWxX/preview"
+  },
+  {
+    "id": "tashil-al-siraji",
+    "title": "تسهيل السراجي في الميراث",
+    "author": "_____",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/18PrAcChw3chDxnvR0t57CrXKxH7_f6wa/preview"
+  },
+  {
+    "id": "sharh-al-khatimah",
+    "title": "شرح الخاتمة في القواعد الفقهية",
+    "author": "الشيخ سليمان بن عبد الله القرق أغاجي الحنفي رحمه الله تعالى",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1mQIzYiJ2V48enIfeQv7bifTr34c9SIUY/preview"
+  },
+  {
+    "id": "al-arbain-al-nawawiyyah",
+    "title": "متن الأربعين النووية",
+    "author": "أبو زكريا يحيى بن شرف النووي الدمشقي",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/16cJLvmlGl1IEQrZrB_JSxPl2ZfM8LSe5/preview"
+  },
+  {
+    "id": "daw-al-maali",
+    "title": "ضوء المعالي شرح بدء الأمالي",
+    "author": "_____",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1m4w07CTzeldLzmwkTctQYZPG7UoKKY4W/preview"
+  },
+  {
+    "id": "zad-al-mubtadi",
+    "title": "زاد المبتدي",
+    "author": "_____",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/17bwLratz6iVuWoIGXOysJ5XnJzKPSWjq/preview"
+  },
+  {
+    "id": "al-manzumah-al-bayquniyyah",
+    "title": "المنظومة البيقونية",
+    "author": "عمر بن محمد بن فتوح البيقوني",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1eSKYKK_HmH7F7aPonPTmw9WAhJgZiGjI/preview"
+  },
+  {
+    "id": "nukhbat-al-fikar",
+    "title": "نخبة الفكر في مصطلح أهل الأثر",
+    "author": "الحافظ أحمد بن عليّ بن حجر العسقلاني",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1nmUKYiANTyqgtuIWOH28Pc_tKlvCB84T/preview"
+  },
+  {
+    "id": "sharh-al-bayquniyyah",
+    "title": "شرح المنظومة البيقونية في مصطلح الحديث",
+    "author": "عمر بن محمد بن فتوح البيقوني الدمشقي الشافعي",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1d0nFP2Fim97lnoe89ZV7S-0cNqqj4C5a/preview"
+  },
+  {
+    "id": "mabadi-al-usul",
+    "title": "مبادئ الأصول",
+    "author": "الشيخ سعيد أحمد البالن بوري حفظه الله",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/19FWZy79lLQg1crcSnpBT4-BfMdygQ3N0/preview"
+  },
+  {
+    "id": "al-talwih-ila-sharh-al-jami",
+    "title": "التلويح إلى شرح الجامع الصحيح",
+    "author": "الحافظ أبو عبد الله علاء الدين مغلطاي بن قليج بن عبد الله البكجري الحكري المصري الحنفي",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1mamvt0MbHQR_lnokXWFWxq9naS3tw7yo/preview"
+  },
+  {
+    "id": "al-islam-alladhi-yuriduhu-al-gharb",
+    "title": "كتاب الإسلام الذي يريده الغرب",
+    "author": "صالح عبد الله حسّاب الغامدي",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1rDZL1mJhIyOm8C6-caILdygZiIEy0Hc9/preview"
+  },
+  {
+    "id": "tashil-usul-al-shashi",
+    "title": "تسهيل أصول الشاشي",
+    "author": "_____",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/15w0Htd5zD5r7h9AntwiE9j78IKSOcs_R/preview"
+  },
+  {
+    "id": "taysir-al-balaghah",
+    "title": "تيسير البلاغة",
+    "author": "الشيخ أحمد القلاش",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1xqxrSzNX59GS1ZYAF50Dtc7c0zi-uB5c/preview"
+  },
+  {
+    "id": "al-hidayah-sharh-al-bidayah",
+    "title": "الهداية شرح البداية في أصول الدين",
+    "author": "الشيخ نضال إبراهيم آله رشي",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1a-v2xuPAS7I-xU_2BnWJ5bQ68JnIiEQp/preview"
+  },
+  {
+    "id": "taysir-al-mantiq",
+    "title": "تيسير المنطق",
+    "author": "الكنكوهي",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1CSESeTr7ni8OondSDKZfj6BLB3fl5DY4/preview"
+  },
+  {
+    "id": "abu-hanifah-al-numan",
+    "title": "أبو حنيفة النعمان",
+    "author": "_____",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1b3i7HRsGTKkjvQ56zRQ5oTcux1wmDXwL/preview"
+  },
+  {
+    "id": "al-tamhid-li-qawaid-al-tawhid",
+    "title": "كتاب التمهيد لقواعد التوحيد",
+    "author": "_____",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1CLb2BuGkBAzaNkHgsNpWXPHckdA4xGQE/preview"
+  },
+  {
+    "id": "usul-al-shashi",
+    "title": "أصول الشاشي",
+    "author": "الإمام نظام الدين الشاشي",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1hELaoqCo-gDrmf-7Z5OJ3nGfi-iwIzYv/preview"
+  },
+  {
+    "id": "tafsir-al-nasafi",
+    "title": "تفسير النسفي",
+    "author": "أبو البركات عبد الله بن أحمد بن محمود النسفي",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1kr_c3JMEl7ReMXwJqUhwgZlybvB9omuf/preview"
+  },
+  {
+    "id": "ahkam-al-awqaf",
+    "title": "أحكام الأوقاف",
+    "author": "الشيخ مصطفى أحمد الزرقا",
+    "language": "العربية",
+    "progress": 0,
+    "note": "",
+    "previewUrl": "https://drive.google.com/file/d/1yFovLJw1ppm1F2cA_uX_N-1CI5TAsti5/preview"
   }
 ]
