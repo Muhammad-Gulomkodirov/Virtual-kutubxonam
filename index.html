@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kutubxonam</title>
-<link rel="apple-touch-icon" sizes="180x180" href="icon.png.jpg">
-<link rel="icon" type="image/jpeg" href="icon.png.jpg">
-<style>
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.png.jpg" />
+  <link rel="icon" type="image/jpeg" href="icon.png.jpg" />
+  <style>
     :root {
       --bg: #0b132b;
       --card: #131f3a;
@@ -14,230 +14,282 @@
       --accent: #f5b700;
       --text: #f1f5f9;
       --muted: #94a3b8;
+      --border: #2b3f6b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 20px; min-height: 100vh; }
-    header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    header { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); }
     .brand h1 { font-size: 1.4rem; }
-    .brand p { color: var(--muted); font-size: 0.85rem; }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    input[type="text"], input[type="url"], input[type="number"], select, textarea {
-      background: #0f1a33; color: var(--text); border: 1px solid #2b3f6b; border-radius: 10px; padding: 9px 12px; font-size: 0.9rem;
+    .brand p { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input, select, textarea {
+      background: #0f1a33; color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 12px; font-size: 0.92rem;
     }
-    button { cursor: pointer; border: none; border-radius: 10px; padding: 9px 14px; font-weight: 600; font-size: 0.9rem; }
+    button {
+      cursor: pointer; border: none; border-radius: 10px; padding: 9px 14px;
+      font-weight: 600; font-size: 0.9rem; background: var(--shelf); color: var(--text);
+    }
     .btn-primary { background: var(--accent); color: #111827; }
-    .btn-secondary { background: #1e293b; color: var(--text); border: 1px solid #334155; }
-    .btn-danger { background: #7f1d1d; color: #fee2e2; }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-    .filter-btn { background: var(--card); color: var(--text); border: 1px solid #26385e; border-radius: 999px; padding: 7px 14px; font-size: 0.85rem; }
-    .filter-btn.active { background: var(--accent); color: #111827; border-color: var(--accent); }
-    .shelf-section { background: var(--card); border: 1px solid #22345a; border-radius: 16px; padding: 16px; margin-bottom: 20px; }
-    .shelf-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .shelf-header h2 { font-size: 1.1rem; }
-    .badge { background: #0f1a33; color: var(--muted); padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; }
-    .books-row {
-      display: flex; gap: 14px; overflow-x: auto; padding-bottom: 14px;
-      border-bottom: 10px solid var(--shelf);
-      scrollbar-width: thin;
-    }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab { padding: 7px 13px; border-radius: 999px; background: var(--card); color: var(--muted); font-size: 0.88rem; }
+    .tab.active { background: var(--accent); color: #111827; }
+    .shelf { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+    .shelf-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .shelf-title { font-size: 1.05rem; font-weight: 700; }
+    .shelf-count { color: var(--muted); font-size: 0.85rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
     .book {
-      min-width: 135px; max-width: 135px; height: 195px; border-radius: 8px 12px 12px 8px;
-      padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
-      cursor: pointer; transition: transform 0.2s; border-left: 5px solid rgba(255,255,255,0.2);
-      box-shadow: 0 8px 16px rgba(0,0,0,0.35);
-      background-size: cover; background-position: center; position: relative;
+      background: var(--shelf); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .book:hover { transform: translateY(-5px); }
-    .book-title { font-size: 0.86rem; font-weight: 700; line-height: 1.25; }
-    .book-author { font-size: 0.72rem; opacity: 0.85; }
-    .book-meta { font-size: 0.7rem; background: rgba(0,0,0,0.45); padding: 2px 6px; border-radius: 6px; align-self: flex-start; }
-    .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7);
-      justify-content: center; align-items: center; padding: 16px; z-index: 100;
+    .book:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .book h3 { font-size: 1rem; line-height: 1.35; }
+    .book .meta { color: var(--muted); font-size: 0.83rem; }
+    .book .note { color: #cbd5e1; font-size: 0.83rem; line-height: 1.4; }
+    .book-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .admin-only { display: none; }
+    body.is-admin .admin-only { display: inline-flex; }
+    .empty { color: var(--muted); font-size: 0.9rem; padding: 6px 0; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(4, 8, 20, 0.84);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50;
     }
+    .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--card); border: 1px solid #2b3f6b; border-radius: 16px;
-      width: 100%; max-width: 440px; padding: 20px; display: flex; flex-direction: column; gap: 10px;
+      width: 100%; max-width: 980px; height: 88vh; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden;
     }
-    .modal h3 { margin-bottom: 4px; }
-    .modal label { font-size: 0.8rem; color: var(--muted); }
-    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; flex-wrap: wrap; }
+    .modal-small { height: auto; max-width: 520px; }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 16px; background: #0f1a33; border-bottom: 1px solid var(--border);
+    }
+    .modal-title { font-weight: 700; font-size: 1rem; }
+    .reader-frame { flex: 1; width: 100%; border: none; background: #0b132b; }
+    .form-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .status { color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
-      <h1>📚 Mening Virtual Kutubxonam</h1>
-      <p>5 ta til javoni • Shaxsiy kutubxona</p>
+      <img src="icon.png.jpg" alt="Kutubxonam" />
+      <div>
+        <h1>Mening Virtual Kutubxonam</h1>
+        <p>5 ta til javoni · Umumiy kutubxona</p>
+      </div>
     </div>
     <div class="controls">
-      <input type="text" id="search" placeholder="Kitob yoki muallif..." />
-      <button class="btn-primary" onclick="openAddModal()">+ Kitob qo'shish</button>
+      <input id="searchInput" type="text" placeholder="Kitob yoki muallif..." />
+      <button id="addBookBtn" class="btn-primary admin-only" type="button">+ Kitob qo‘shish</button>
+      <button id="exportJsonBtn" class="btn-ghost admin-only" type="button">JSON nusxalash</button>
     </div>
   </header>
 
-  <div class="filters" id="filters"></div>
+  <div id="tabs" class="tabs"></div>
+  <div id="statusText" class="status">Kutubxona yuklanmoqda...</div>
   <main id="shelves"></main>
 
-  <div class="modal-bg" id="modalBg">
+  <!-- Ichki o'quvchi oynasi -->
+  <div id="readerModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
-      <h3 id="modalTitle">Kitob qo'shish</h3>
-      <input type="hidden" id="editId" />
-      <label>Kitob nomi</label>
-      <input type="text" id="bTitle" placeholder="Masalan: One Day" />
-      <label>Muallif</label>
-      <input type="text" id="bAuthor" placeholder="Masalan: David Nicholls" />
-      <label>Til javoni</label>
-      <select id="bLang">
-        <option value="O'zbekcha">O'zbekcha</option>
-        <option value="Türkçe">Türkçe</option>
-        <option value="English">English</option>
-        <option value="Русский">Русский</option>
-        <option value="العربية">العربية</option>
-      </select>
-      <label>PDF havolasi (ixtiyoriy — Google Drive va h.k.)</label>
-      <input type="url" id="bLink" placeholder="https://..." />
-      <label>Qaysi bet / foizdasiz?</label>
-      <input type="text" id="bProgress" placeholder="Masalan: 28% yoki 45-bet" />
-      <label>Qisqa izoh</label>
-      <textarea id="bNote" rows="2" placeholder="Fikrlar yoki eslatma..."></textarea>
-      <div class="modal-actions">
-        <button class="btn-danger" id="deleteBtn" style="display:none; margin-right:auto;" onclick="deleteBook()">O'chirish</button>
-        <a id="openLinkBtn" href="#" target="_blank" style="display:none; text-decoration:none;"><button type="button" class="btn-secondary">PDF ochish</button></a>
-        <button class="btn-secondary" onclick="closeModal()">Yopish</button>
-        <button class="btn-primary" onclick="saveBook()">Saqlash</button>
+      <div class="modal-head">
+        <div id="readerTitle" class="modal-title">Kitob</div>
+        <button id="closeReaderBtn" class="btn-primary" type="button">Yopish</button>
       </div>
+      <iframe id="readerFrame" class="reader-frame" allow="autoplay"></iframe>
+    </div>
+  </div>
+
+  <!-- Admin: yangi kitob kiritib JSON tayyorlash oynasi -->
+  <div id="addModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal modal-small">
+      <div class="modal-head">
+        <div class="modal-title">Yangi kitob (books.json uchun)</div>
+        <button id="closeAddBtn" class="btn-ghost" type="button">Yopish</button>
+      </div>
+      <form id="bookForm" class="form-body">
+        <input id="bookTitle" type="text" placeholder="Kitob nomi" required />
+        <input id="bookAuthor" type="text" placeholder="Muallif" required />
+        <select id="bookLang">
+          <option value="O'zbekcha">O'zbekcha</option>
+          <option value="Türkçe">Türkçe</option>
+          <option value="English">English</option>
+          <option value="Русский">Русский</option>
+          <option value="العربية">العربية</option>
+        </select>
+        <input id="bookUrl" type="url" placeholder="Google Drive /view yoki /preview havolasi" required />
+        <textarea id="bookNote" rows="2" placeholder="Qisqa izoh (ixtiyoriy)"></textarea>
+        <button class="btn-primary" type="submit">JSON yozuvni nusxalash</button>
+      </form>
     </div>
   </div>
 
   <script>
-    const LANGS = ["O'zbekcha", "Türkçe", "English", "Русский", "العربية"];
-    const COLORS = ["#1e3a8a", "#581c87", "#065f46", "#7c2d12", "#312e81", "#3f3f46", "#881337"];
-    const DEFAULT_BOOKS = [
-      { id: 1, title: "Raqamli qal'a", author: "Den Braun", lang: "O'zbekcha", link: "", progress: "100%", note: "" },
-      { id: 2, title: "Talaba", author: "Tara Vestover", lang: "O'zbekcha", link: "", progress: "100%", note: "" },
-      { id: 3, title: "O'gay ona", author: "Ahmad Lutfiy Qozonchi", lang: "O'zbekcha", link: "", progress: "100%", note: "" },
-      { id: 4, title: "Harvard metodi", author: "Vey Syuin", lang: "O'zbekcha", link: "", progress: "100%", note: "" },
-      { id: 5, title: "Faizsiz Finans Standartları", author: "AAOIFI", lang: "Türkçe", link: "", progress: "1%", note: "" },
-      { id: 6, title: "One Day", author: "David Nicholls", lang: "English", link: "", progress: "3%", note: "" },
-      { id: 7, title: "المفتاح في علم المنطق", author: "أدهم العاسمي", lang: "العربية", link: "", progress: "28%", note: "" },
-      { id: 8, title: "متن الأربعين النووية", author: "الإمام النووي", lang: "العربية", link: "", progress: "9%", note: "" },
-      { id: 9, title: "ضوء المعالي شرح بدء الأمالي", author: "علي بن محمد القاري", lang: "العربية", link: "", progress: "8%", note: "" },
-      { id: 10, title: "مبادئ الأصول", author: "سعيد أحمد البالن بوري", lang: "العربية", link: "", progress: "67%", note: "" },
-      { id: 11, title: "تيسير المنطق", author: "عبد الله الكنكوهي", lang: "العربية", link: "", progress: "73%", note: "" }
-    ];
+    const LANGUAGES = ["O'zbekcha", "Türkçe", "English", "Русский", "العربية"];
+    const isAdmin = new URLSearchParams(window.location.search).get("admin") === "1";
+    if (isAdmin) document.body.classList.add("is-admin");
 
-    let books = JSON.parse(localStorage.getItem("my_virtual_library")) || DEFAULT_BOOKS;
+    let books = [];
     let activeLang = "Barchasi";
+    let searchQuery = "";
 
-    function persist() { localStorage.setItem("my_virtual_library", JSON.stringify(books)); }
+    const tabsEl = document.getElementById("tabs");
+    const shelvesEl = document.getElementById("shelves");
+    const statusEl = document.getElementById("statusText");
+    const searchInput = document.getElementById("searchInput");
+    const readerModal = document.getElementById("readerModal");
+    const readerFrame = document.getElementById("readerFrame");
+    const readerTitle = document.getElementById("readerTitle");
+    const addModal = document.getElementById("addModal");
 
-    function renderFilters() {
-      const el = document.getElementById("filters");
-      const all = ["Barchasi", ...LANGS];
-      el.innerHTML = all.map(l => {
-        const count = l === "Barchasi" ? books.length : books.filter(b => b.lang === l).length;
-        return `<button class="filter-btn ${activeLang === l ? 'active' : ''}" onclick="setFilter('${l.replace(/'/g, "\\'")}')">${l} (${count})</button>`;
-      }).join("");
+    function toPreviewUrl(url) {
+      if (!url) return "";
+      const match = url.match(/\/file\/d\/([^/]+)/);
+      if (match) return `https://drive.google.com/file/d/${match[1]}/preview`;
+      return url;
     }
 
-    function setFilter(l) { activeLang = l; render(); }
+    async function loadBooks() {
+      try {
+        const res = await fetch(`books.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("books.json topilmadi");
+        const data = await res.json();
+        books = Array.isArray(data) ? data : [];
+        statusEl.textContent = `Jami ${books.length} ta kitob · O‘qish uchun kartochkani bosing`;
+      } catch (err) {
+        books = [];
+        statusEl.textContent = "books.json yuklanmadi — omborda fayl borligini tekshiring.";
+      }
+      render();
+    }
+
+    function renderTabs() {
+      const allLabels = ["Barchasi", ...LANGUAGES];
+      tabsEl.innerHTML = "";
+      allLabels.forEach((lang) => {
+        const count = lang === "Barchasi"
+          ? books.length
+          : books.filter((b) => b.language === lang).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `tab ${activeLang === lang ? "active" : ""}`;
+        btn.textContent = `${lang} (${count})`;
+        btn.onclick = () => { activeLang = lang; render(); };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderShelves() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = books.filter((b) => {
+        const matchesLang = activeLang === "Barchasi" || b.language === activeLang;
+        const matchesSearch = !q
+          || (b.title || "").toLowerCase().includes(q)
+          || (b.author || "").toLowerCase().includes(q);
+        return matchesLang && matchesSearch;
+      });
+
+      const langsToShow = activeLang === "Barchasi" ? LANGUAGES : [activeLang];
+      shelvesEl.innerHTML = "";
+
+      langsToShow.forEach((lang) => {
+        const items = filtered.filter((b) => b.language === lang);
+        const shelf = document.createElement("section");
+        shelf.className = "shelf";
+
+        const head = document.createElement("div");
+        head.className = "shelf-head";
+        head.innerHTML = `<div class="shelf-title">${lang}</div><div class="shelf-count">${items.length} ta kitob</div>`;
+        shelf.appendChild(head);
+
+        if (!items.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = "0 ta kitob";
+          shelf.appendChild(empty);
+        } else {
+          const grid = document.createElement("div");
+          grid.className = "grid";
+          items.forEach((book) => {
+            const card = document.createElement("article");
+            card.className = "book";
+            card.innerHTML = `
+              <div>
+                <h3>${book.title || "Nomsiz kitob"}</h3>
+                <div class="meta">${book.author || ""}</div>
+                ${book.note ? `<p class="note">${book.note}</p>` : ""}
+              </div>
+              <div class="book-actions">
+                <button class="btn-primary" type="button">Ichida o‘qish</button>
+              </div>
+            `;
+            card.onclick = () => openReader(book);
+            grid.appendChild(card);
+          });
+          shelf.appendChild(grid);
+        }
+        shelvesEl.appendChild(shelf);
+      });
+    }
+
+    function openReader(book) {
+      const src = toPreviewUrl(book.previewUrl || book.url || "");
+      if (!src) {
+        alert("Bu kitob uchun ochiq PDF havola biriktirilmagan.");
+        return;
+      }
+      readerTitle.textContent = book.title || "Kitob";
+      readerFrame.src = src;
+      readerModal.classList.add("open");
+    }
+
+    function closeReader() {
+      readerModal.classList.remove("open");
+      readerFrame.src = "";
+    }
 
     function render() {
-      renderFilters();
-      const q = document.getElementById("search").value.toLowerCase();
-      const main = document.getElementById("shelves");
-      const visibleLangs = activeLang === "Barchasi" ? LANGS : [activeLang];
-
-      main.innerHTML = visibleLangs.map(lang => {
-        const list = books.filter(b => b.lang === lang && (b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)));
-        return `
-          <section class="shelf-section">
-            <div class="shelf-header">
-              <h2>${lang}</h2>
-              <span class="badge">${list.length} ta kitob</span>
-            </div>
-            <div class="books-row">
-              ${list.map((b, i) => `
-                <div class="book" style="background: ${COLORS[(b.id + i) % COLORS.length]}" onclick="openEditModal(${b.id})">
-                  <div>
-                    <div class="book-title">${b.title}</div>
-                    <div class="book-author">${b.author}</div>
-                  </div>
-                  ${b.progress ? `<span class="book-meta">${b.progress}</span>` : ""}
-                </div>
-              `).join("")}
-            </div>
-          </section>`;
-      }).join("");
+      renderTabs();
+      renderShelves();
     }
 
-    function openAddModal() {
-      document.getElementById("modalTitle").textContent = "Yangi kitob qo'shish";
-      document.getElementById("editId").value = "";
-      document.getElementById("bTitle").value = "";
-      document.getElementById("bAuthor").value = "";
-      document.getElementById("bLang").value = activeLang === "Barchasi" ? "O'zbekcha" : activeLang;
-      document.getElementById("bLink").value = "";
-      document.getElementById("bProgress").value = "";
-      document.getElementById("bNote").value = "";
-      document.getElementById("deleteBtn").style.display = "none";
-      document.getElementById("openLinkBtn").style.display = "none";
-      document.getElementById("modalBg").style.display = "flex";
-    }
+    searchInput.oninput = (e) => { searchQuery = e.target.value; renderShelves(); };
+    document.getElementById("closeReaderBtn").onclick = closeReader;
+    readerModal.onclick = (e) => { if (e.target === readerModal) closeReader(); };
 
-    function openEditModal(id) {
-      const b = books.find(x => x.id === id);
-      if (!b) return;
-      document.getElementById("modalTitle").textContent = "Kitobni tahrirlash";
-      document.getElementById("editId").value = b.id;
-      document.getElementById("bTitle").value = b.title;
-      document.getElementById("bAuthor").value = b.author;
-      document.getElementById("bLang").value = b.lang;
-      document.getElementById("bLink").value = b.link || "";
-      document.getElementById("bProgress").value = b.progress || "";
-      document.getElementById("bNote").value = b.note || "";
-      document.getElementById("deleteBtn").style.display = "inline-block";
-      const linkBtn = document.getElementById("openLinkBtn");
-      if (b.link) { linkBtn.href = b.link; linkBtn.style.display = "inline-block"; }
-      else { linkBtn.style.display = "none"; }
-      document.getElementById("modalBg").style.display = "flex";
-    }
+    document.getElementById("addBookBtn").onclick = () => addModal.classList.add("open");
+    document.getElementById("closeAddBtn").onclick = () => addModal.classList.remove("open");
+    document.getElementById("exportJsonBtn").onclick = async () => {
+      await navigator.clipboard.writeText(JSON.stringify(books, null, 2));
+      alert("books.json matni nusxalandi.");
+    };
 
-    function closeModal() { document.getElementById("modalBg").style.display = "none"; }
-
-    function saveBook() {
-      const id = document.getElementById("editId").value;
-      const data = {
-        title: document.getElementById("bTitle").value.trim(),
-        author: document.getElementById("bAuthor").value.trim(),
-        lang: document.getElementById("bLang").value,
-        link: document.getElementById("bLink").value.trim(),
-        progress: document.getElementById("bProgress").value.trim(),
-        note: document.getElementById("bNote").value.trim()
+    document.getElementById("bookForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("bookTitle").value.trim();
+      const entry = {
+        id: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || `book-${Date.now()}`,
+        title,
+        author: document.getElementById("bookAuthor").value.trim(),
+        language: document.getElementById("bookLang").value,
+        progress: 0,
+        note: document.getElementById("bookNote").value.trim(),
+        previewUrl: toPreviewUrl(document.getElementById("bookUrl").value.trim())
       };
-      if (!data.title) return;
-      if (id) {
-        const idx = books.findIndex(x => x.id == id);
-        if (idx > -1) books[idx] = { ...books[idx], ...data };
-      } else {
-        books.push({ id: Date.now(), ...data });
-      }
-      persist();
-      closeModal();
-      render();
-    }
+      const updated = [...books, entry];
+      await navigator.clipboard.writeText(JSON.stringify(updated, null, 2));
+      addModal.classList.remove("open");
+      e.target.reset();
+      alert("Yangi kitob qo‘shilgan to‘liq books.json nusxalandi. GitHub’dagi books.json ga qo‘yib saqlang.");
+    };
 
-    function deleteBook() {
-      const id = document.getElementById("editId").value;
-      books = books.filter(x => x.id != id);
-      persist();
-      closeModal();
-      render();
-    }
-
-    document.getElementById("search").addEventListener("input", render);
-    render();
+    loadBooks();
   </script>
 </body>
 </html>
